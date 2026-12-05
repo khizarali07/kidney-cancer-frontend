@@ -1,74 +1,20 @@
-# KidneyCare - Frontend
+# KidneyCare Frontend
 
-This is the frontend for KidneyCare, a web application for kidney disease prediction and kidney cancer detection.
+The KidneyCare frontend is a React app for account access, kidney risk forms, CT image screening, and prediction history. It uses Create React App.
 
-## Description
+## Run locally
 
-The frontend is a React application that provides a user-friendly interface for users to interact with the KidneyCare platform. It allows users to:
+Use Node.js and npm.
 
-- Create an account and log in
-- Predict the likelihood of chronic kidney disease based on various health parameters.
-- Upload CT scan images for kidney cancer detection.
-- View their prediction and detection history.
+```bash
+npm install
+npm start
+```
 
-## Features
+Create a production bundle with `npm run build`. Run `npm test` to start the React test runner.
 
-- **User Authentication:** Secure user registration and login.
-- **Kidney Disease Prediction:** A form to input health metrics and get a prediction.
-- **Kidney Cancer Detection:** Upload CT scan images and get a classification (Normal or Tumor).
-- **Dashboard:** View and manage past predictions and detections.
-- **Responsive Design:** Works on all devices.
+## API configuration
 
-## Getting Started
+Set `REACT_APP_API_BASE_URL` to the Node API and `REACT_APP_FLASK_API_URL` to the model service. The app uses the Node API for accounts and detection records. It sends training and CKD prediction requests to the model service. If the Node API uses an origin allowlist, set `REACT_APP_API_ORIGIN` to the frontend origin.
 
-### Prerequisites
-
-- Node.js and npm (or yarn)
-
-### Installation
-
-1. Clone the repository.
-2. Navigate to the `kidney-cancer-frontend` directory:
-   ```sh
-   cd kidney-cancer-frontend
-   ```
-3. Install the dependencies:
-   ```sh
-   npm install
-   ```
-
-## Available Scripts
-
-In the project directory, you can run:
-
-### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-## Dependencies
-
-- **axios:** For making HTTP requests to the backend.
-- **react:** A JavaScript library for building user interfaces.
-- **react-dom:** For rendering React components in the DOM.
-- **react-router-dom:** For routing in the React application.
-- **react-scripts:** Scripts and configurations used by Create React App.
-- **tailwindcss:** A utility-first CSS framework for styling.
-- **js-cookie:** A simple, lightweight JavaScript API for handling browser cookies.
-- **react-hot-toast:** For showing toast notifications.
-- **web-vitals:** For measuring web vitals.
+React embeds these values in the browser bundle. Keep private keys and database credentials on the server.

@@ -205,7 +205,7 @@ const Dashboard = () => {
     }
     setIsUpdatingPassword(true);
     try {
-      const { data, error } = await authAPI.updatePassword(
+      const { error } = await authAPI.updatePassword(
         passwordData.passwordCurrent,
         passwordData.password,
         passwordData.passwordConfirm
